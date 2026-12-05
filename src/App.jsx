@@ -8,6 +8,7 @@ import ActivitiesSection from './components/ActivitiesSection';
 import HowWeWorkSection from './components/HowWeWorkSection';
 import CtaSection from './components/CtaSection';
 import Footer from './components/Footer';
+import AdminPage from './pages/AdminPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import VideosPage from './pages/VideosPage';
@@ -1090,6 +1091,10 @@ export default function App() {
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
+
+  if (window.location.pathname === '/admin' || currentPage === 'admin') {
+    return <AdminPage />;
+  }
 
   return (
     <div className="min-h-screen w-full bg-[#FFFDF9] flex flex-col font-sans">

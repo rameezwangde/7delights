@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, ArrowRight } from 'lucide-react';
 import ServiceIcons from './ServiceIcons';
+import homeContent from '../../content/home/index.json';
 import {
   TopLeftRays,
   HandDrawnHeart,
@@ -10,6 +11,8 @@ import {
 } from './Doodles';
 
 export default function Hero() {
+  const { hero } = homeContent;
+
   return (
     <section className="relative w-full bg-[#FEF9F5] overflow-hidden min-h-[640px] md:h-[630px] lg:h-[700px] flex flex-col md:flex-row items-stretch select-none">
       
@@ -22,7 +25,7 @@ export default function Hero() {
         {/* Eyebrow Category Text */}
         <div className="flex items-center space-x-3 mb-3 sm:mb-3.5 lg:mb-4">
           <span className="text-[10.5px] sm:text-[11px] lg:text-[11.5px] font-semibold tracking-[0.22em] text-[#3E4F6C] uppercase font-sans">
-            EVENTS &nbsp;|&nbsp; CELEBRATIONS &nbsp;|&nbsp; HAPPY MOMENTS
+            {hero.eyebrow}
           </span>
           <div className="hidden sm:block h-[1px] w-14 lg:w-20 bg-[#D4DCE6]" />
         </div>
@@ -34,7 +37,7 @@ export default function Hero() {
           <div className="relative inline-flex items-center">
             <TopLeftRays className="absolute -top-5 -left-7 sm:-top-6 sm:-left-8 lg:-top-7 lg:-left-9 w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10" />
             <h1 className="font-serif-title text-[40px] sm:text-[48px] md:text-[46px] lg:text-[62px] xl:text-[66px] font-medium text-[#111C33] tracking-[-0.025em] leading-[1.04]">
-              Making
+              {hero.titleLine1}
             </h1>
           </div>
 
@@ -42,7 +45,7 @@ export default function Hero() {
           <div className="relative -mt-2 sm:-mt-2.5 ml-1 sm:ml-2 flex items-center">
             <div className="relative inline-block">
               <span className="font-script-title text-[48px] sm:text-[58px] md:text-[54px] lg:text-[74px] xl:text-[78px] font-bold text-[#EE3775] leading-[0.94] tracking-wide inline-block py-0.5">
-                Every Occasion
+                {hero.titleLine2}
               </span>
 
               {/* Hand-drawn Pink Heart with accent arc top-right of 'Every' */}

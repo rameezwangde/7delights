@@ -1,0 +1,9 @@
+fragment HomeParts on Home {
+  __typename
+  hero {
+    __typename
+    eyebrow
+    titleLine1
+    titleLine2
+  }
+}
