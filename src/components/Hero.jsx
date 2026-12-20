@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { useTina } from 'tinacms/dist/react';
 import { Phone, ArrowRight } from 'lucide-react';
 import ServiceIcons from './ServiceIcons';
 import homeContent from '../../content/home/index.json';
-import { fetchSiteContent } from '../lib/firebase';
 import {
   TopLeftRays,
   HandDrawnHeart,
@@ -11,14 +11,25 @@ import {
   GentleSCurveDivider,
 } from './Doodles';
 
-export default function Hero() {
-  const [hero, setHero] = useState(homeContent.hero);
+const HOME_QUERY = `
+  query home($relativePath: String!) {
+    home(relativePath: $relativePath) {
+      hero {
+        eyebrow
+        titleLine1
+        titleLine2
+      }
+    }
+  }
+`;
 
-  useEffect(() => {
-    fetchSiteContent('home').then((data) => {
-      if (data?.hero) setHero(data.hero);
-    });
-  }, []);
+export default function Hero() {
+  const { data } = useTina({
+    query: HOME_QUERY,
+    variables: { relativePath: 'index.json' },
+    data: { home: homeContent },
+  });
+  const hero = data?.home?.hero || homeContent.hero;
 
   return (
     <section className="relative w-full bg-[#FEF9F5] overflow-hidden min-h-[640px] md:h-[630px] lg:h-[700px] flex flex-col md:flex-row items-stretch select-none">
