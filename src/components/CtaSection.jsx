@@ -1,8 +1,28 @@
 import React from 'react';
+import { useTina } from 'tinacms/dist/react';
 import { CalendarHeart, UsersRound, ShieldCheck, ArrowRight } from 'lucide-react';
 import { HandDrawnHeart, GoldUnderline } from './Doodles';
+import homeContent from '../../content/home/index.json';
+
+const CTA_QUERY = `
+  query home($relativePath: String!) {
+    home(relativePath: $relativePath) {
+      cta {
+        eyebrow
+        titleLine1
+        titleLine2
+      }
+    }
+  }
+`;
 
 export default function CtaSection() {
+  const { data } = useTina({
+    query: CTA_QUERY,
+    variables: { relativePath: 'index.json' },
+    data: { home: homeContent },
+  });
+  const cta = data?.home?.cta || homeContent.cta;
   const benefits = [
     {
       title: 'Customised',
@@ -43,7 +63,7 @@ export default function CtaSection() {
             {/* Eyebrow: LET'S PLAN TOGETHER */}
             <div className="flex items-center space-x-3 mb-4 sm:mb-5">
               <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.24em] text-[#3E4F6C] uppercase font-sans">
-                LET’S PLAN TOGETHER
+                {cta.eyebrow}
               </span>
               <div className="h-[1px] w-14 lg:w-20 bg-[#D4DCE6]" />
             </div>
@@ -53,7 +73,7 @@ export default function CtaSection() {
               
               {/* Line 1: Your Next Celebration */}
               <h2 className="font-serif-title text-[40px] sm:text-[50px] lg:text-[56px] xl:text-[62px] font-medium text-[#111C33] tracking-[-0.02em] leading-[1.06]">
-                Your Next Celebration
+                {cta.titleLine1}
               </h2>
 
               {/* Line 2: Starts Here + Gold Underline + Coral Heart */}

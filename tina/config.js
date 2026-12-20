@@ -88,6 +88,27 @@ export default defineConfig({
               },
             ],
           },
+          {
+            type: "object",
+            name: "about",
+            label: "About Section",
+            fields: [
+              { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+              { type: "string", name: "titleLine1", label: "Title Line 1" },
+              { type: "string", name: "titleLine2", label: "Title Line 2 (Script)" },
+              { type: "string", name: "description", label: "Description", ui: { component: "textarea" } },
+            ],
+          },
+          {
+            type: "object",
+            name: "cta",
+            label: "CTA Section",
+            fields: [
+              { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+              { type: "string", name: "titleLine1", label: "Title Line 1" },
+              { type: "string", name: "titleLine2", label: "Title Line 2 (Script)" },
+            ],
+          },
         ],
       },
     ],

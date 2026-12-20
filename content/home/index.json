@@ -9,5 +9,16 @@
     "secondaryButtonText": "CALL US",
     "phoneNumber": "+919980029977",
     "heroImage": "/assets/event-55pct.png"
+  },
+  "about": {
+    "eyebrow": "ABOUT 7DELIGHTS",
+    "titleLine1": "Crafting Joyful",
+    "titleLine2": "Celebrations",
+    "description": "At 7Delights, we turn your special moments into unforgettable memories with creative themes, vibrant entertainment, and seamless event management."
+  },
+  "cta": {
+    "eyebrow": "LET’S PLAN TOGETHER",
+    "titleLine1": "Your Next Celebration",
+    "titleLine2": "Starts Here"
   }
 }
