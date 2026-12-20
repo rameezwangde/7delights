@@ -18,6 +18,12 @@ const HOME_QUERY = `
         eyebrow
         titleLine1
         titleLine2
+        titleLine3
+        subtitle
+        primaryButtonText
+        secondaryButtonText
+        phoneNumber
+        heroImage
       }
     }
   }
@@ -82,7 +88,7 @@ export default function Hero() {
           {/* Line 3: "Extra Special" stepped to the right */}
           <div className="relative mt-1 ml-8 sm:ml-16 md:ml-14 lg:ml-24 xl:ml-28">
             <h2 className="font-serif-title text-[40px] sm:text-[48px] md:text-[46px] lg:text-[62px] xl:text-[66px] font-medium text-[#111C33] tracking-[-0.025em] leading-[1.04]">
-              Extra Special
+              {hero.titleLine3 || 'Extra Special'}
             </h2>
           </div>
 
@@ -90,11 +96,7 @@ export default function Hero() {
 
         {/* Body Description (~28px gap below headline) */}
         <p className="text-[#4E5D78] text-[14px] sm:text-[15px] md:text-[14px] lg:text-[16.5px] leading-[1.58] max-w-[500px] font-normal mb-6 sm:mb-7 lg:mb-8">
-          From birthdays to weddings, corporate events and{' '}
-          <br className="hidden sm:inline" />
-          more — we plan, decorate and manage celebrations{' '}
-          <br className="hidden sm:inline" />
-          with creativity, care and perfection.
+          {hero.subtitle}
         </p>
 
         {/* CTA Buttons (~30px gap below description) */}
@@ -104,17 +106,17 @@ export default function Hero() {
             href="#book"
             className="inline-flex items-center justify-center bg-gradient-to-r from-[#EE3775] to-[#FA5787] hover:from-[#DD2864] hover:to-[#EE3775] text-white font-bold text-[12.5px] sm:text-[13px] lg:text-[13.5px] tracking-[0.08em] uppercase px-6 sm:px-7 lg:px-8 h-[46px] sm:h-[48px] lg:h-[50px] rounded-full shadow-[0_6px_18px_rgba(238,55,117,0.26)] hover:shadow-[0_8px_22px_rgba(238,55,117,0.34)] transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 group cursor-pointer"
           >
-            <span>BOOK NOW</span>
+            <span>{hero.primaryButtonText || 'BOOK NOW'}</span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
 
           {/* Secondary CTA: CALL US */}
           <a
-            href="tel:+919980029977"
+            href={`tel:${hero.phoneNumber || '+919980029977'}`}
             className="inline-flex items-center justify-center bg-white hover:bg-[#FFF6F8] text-[#121E36] border-[1.5px] border-[#EE3775] font-bold text-[12.5px] sm:text-[13px] lg:text-[13.5px] tracking-[0.08em] uppercase px-5 sm:px-6 lg:px-7 h-[46px] sm:h-[48px] lg:h-[50px] rounded-full transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 group cursor-pointer"
           >
             <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#EE3775] mr-2 transition-transform duration-200 group-hover:rotate-12" />
-            <span>CALL US</span>
+            <span>{hero.secondaryButtonText || 'CALL US'}</span>
           </a>
         </div>
 
@@ -137,7 +139,7 @@ export default function Hero() {
 
         {/* Event Setup Image with intelligent object-position */}
         <img
-          src="/assets/event-55pct.png"
+          src={hero.heroImage || '/assets/event-55pct.png'}
           alt="Luxury Birthday Celebration Decor with Balloon Arch, Neon Happy Birthday and ONE Marquee Letters by 7Delights"
           className="w-full h-full object-cover object-[center_35%] md:object-[35%_center] lg:object-[45%_35%] select-none pointer-events-none"
         />

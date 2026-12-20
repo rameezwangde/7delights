@@ -2,6 +2,12 @@
   "hero": {
     "eyebrow": "EVENTS  |  CELEBRATIONS  |  HAPPY MOMENTS",
     "titleLine1": "Making",
-    "titleLine2": "Every Occasion"
+    "titleLine2": "Every Occasion",
+    "titleLine3": "Extra Special",
+    "subtitle": "From birthdays to weddings, corporate events and more — we plan, decorate and manage celebrations with creativity, care and perfection.",
+    "primaryButtonText": "BOOK NOW",
+    "secondaryButtonText": "CALL US",
+    "phoneNumber": "+919980029977",
+    "heroImage": "/assets/event-55pct.png"
   }
 }

@@ -55,6 +55,37 @@ export default defineConfig({
                 name: "titleLine2",
                 label: "Title Line 2 (Script)",
               },
+              {
+                type: "string",
+                name: "titleLine3",
+                label: "Title Line 3",
+              },
+              {
+                type: "string",
+                name: "subtitle",
+                label: "Subtitle",
+                ui: { component: "textarea" },
+              },
+              {
+                type: "string",
+                name: "primaryButtonText",
+                label: "Primary Button Text",
+              },
+              {
+                type: "string",
+                name: "secondaryButtonText",
+                label: "Secondary Button Text",
+              },
+              {
+                type: "string",
+                name: "phoneNumber",
+                label: "Phone Number",
+              },
+              {
+                type: "image",
+                name: "heroImage",
+                label: "Hero Image",
+              },
             ],
           },
         ],
