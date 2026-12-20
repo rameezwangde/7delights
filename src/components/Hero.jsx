@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Phone, ArrowRight } from 'lucide-react';
 import ServiceIcons from './ServiceIcons';
 import homeContent from '../../content/home/index.json';
+import { fetchSiteContent } from '../lib/firebase';
 import {
   TopLeftRays,
   HandDrawnHeart,
@@ -11,7 +12,13 @@ import {
 } from './Doodles';
 
 export default function Hero() {
-  const { hero } = homeContent;
+  const [hero, setHero] = useState(homeContent.hero);
+
+  useEffect(() => {
+    fetchSiteContent('home').then((data) => {
+      if (data?.hero) setHero(data.hero);
+    });
+  }, []);
 
   return (
     <section className="relative w-full bg-[#FEF9F5] overflow-hidden min-h-[640px] md:h-[630px] lg:h-[700px] flex flex-col md:flex-row items-stretch select-none">

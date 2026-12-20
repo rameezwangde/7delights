@@ -1,85 +1,61 @@
 import React, { useState, useEffect } from 'react';
 import { Lock, Save, LogOut, CheckCircle, AlertCircle, Loader2, ExternalLink } from 'lucide-react';
-
-const REPO_OWNER = 'rameezwangde';
-const REPO_NAME = '7delights';
-const CONTENT_PATH = 'content/home/index.json';
-const API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CONTENT_PATH}`;
-
-function decodeBase64Utf8(base64) {
-  const binary = atob(base64.replace(/\n/g, ''));
-  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
-}
-
-function encodeBase64Utf8(text) {
-  const bytes = new TextEncoder().encode(text);
-  let binary = '';
-  bytes.forEach((b) => {
-    binary += String.fromCharCode(b);
-  });
-  return btoa(binary);
-}
+import defaultHomeContent from '../../content/home/index.json';
+import {
+  isFirebaseConfigured,
+  fetchSiteContent,
+  signInFirebase,
+  saveSiteContent,
+} from '../lib/firebase';
 
 export default function AdminPage() {
-  const [token, setToken] = useState(() => sessionStorage.getItem('cms_gh_token') || '');
-  const [tokenInput, setTokenInput] = useState('');
-  const [sha, setSha] = useState('');
+  const [token, setToken] = useState(() => sessionStorage.getItem('cms_fb_token') || '');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [content, setContent] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [loggingIn, setLoggingIn] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [status, setStatus] = useState(null); // { type: 'success' | 'error', message: string }
+  const [status, setStatus] = useState(null);
 
   useEffect(() => {
     if (!token) return;
-    loadContent(token);
+    loadContent();
   }, [token]);
 
-  async function loadContent(ghToken) {
+  async function loadContent() {
     setLoading(true);
     setStatus(null);
     try {
-      const res = await fetch(API_URL, {
-        headers: {
-          Authorization: `Bearer ${ghToken}`,
-          Accept: 'application/vnd.github+json',
-        },
-      });
-      if (!res.ok) {
-        if (res.status === 401 || res.status === 403) {
-          throw new Error('Invalid or expired GitHub token. Please sign in again.');
-        }
-        throw new Error(`Failed to load content (${res.status})`);
-      }
-      const data = await res.json();
-      const parsed = JSON.parse(decodeBase64Utf8(data.content));
-      setSha(data.sha);
-      setContent(parsed);
+      const remote = await fetchSiteContent('home');
+      setContent(remote || defaultHomeContent);
     } catch (err) {
       setStatus({ type: 'error', message: err.message });
-      if (err.message.includes('Invalid or expired')) {
-        sessionStorage.removeItem('cms_gh_token');
-        setToken('');
-      }
     } finally {
       setLoading(false);
     }
   }
 
-  function handleLogin(e) {
+  async function handleLogin(e) {
     e.preventDefault();
-    const trimmed = tokenInput.trim();
-    if (!trimmed) return;
-    sessionStorage.setItem('cms_gh_token', trimmed);
-    setToken(trimmed);
-    setTokenInput('');
+    setLoggingIn(true);
+    setStatus(null);
+    try {
+      const idToken = await signInFirebase(email.trim(), password);
+      sessionStorage.setItem('cms_fb_token', idToken);
+      setToken(idToken);
+      setPassword('');
+    } catch (err) {
+      setStatus({ type: 'error', message: err.message });
+    } finally {
+      setLoggingIn(false);
+    }
   }
 
   function handleLogout() {
-    sessionStorage.removeItem('cms_gh_token');
+    sessionStorage.removeItem('cms_fb_token');
     setToken('');
     setContent(null);
-    setSha('');
     setStatus(null);
   }
 
@@ -98,36 +74,32 @@ export default function AdminPage() {
     setSaving(true);
     setStatus(null);
     try {
-      const formatted = JSON.stringify(content, null, 2) + '\n';
-      const res = await fetch(API_URL, {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message: 'Update website content via Admin CMS',
-          content: encodeBase64Utf8(formatted),
-          sha,
-          branch: 'main',
-        }),
-      });
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || `Failed to save (${res.status})`);
-      }
-      const result = await res.json();
-      setSha(result.content.sha);
+      await saveSiteContent('home', content, token);
       setStatus({
         type: 'success',
-        message: 'Saved! Your site is rebuilding and will update on 7delights.com in 1–2 minutes.',
+        message: 'Saved! Your changes are now live on 7delights.com.',
       });
     } catch (err) {
       setStatus({ type: 'error', message: err.message });
     } finally {
       setSaving(false);
     }
+  }
+
+  if (!isFirebaseConfigured()) {
+    return (
+      <div className="min-h-screen bg-[#FEF9F5] flex items-center justify-center px-4">
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-gray-100 p-8 text-center space-y-3">
+          <AlertCircle className="w-8 h-8 text-[#EE3775] mx-auto" />
+          <h1 className="text-xl font-bold text-[#111C33]">Firebase Not Configured</h1>
+          <p className="text-sm text-gray-600">
+            Add <code className="bg-gray-100 px-1.5 py-0.5 rounded">VITE_FIREBASE_API_KEY</code> and{' '}
+            <code className="bg-gray-100 px-1.5 py-0.5 rounded">VITE_FIREBASE_PROJECT_ID</code> to
+            your <code className="bg-gray-100 px-1.5 py-0.5 rounded">.env</code> file and rebuild.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   if (!token) {
@@ -153,23 +125,33 @@ export default function AdminPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Access Token
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@7delights.com"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#EE3775] text-sm"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
               <input
                 type="password"
-                value={tokenInput}
-                onChange={(e) => setTokenInput(e.target.value)}
-                placeholder="Paste your GitHub access token"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
                 className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#EE3775] text-sm"
                 required
               />
             </div>
             <button
               type="submit"
-              className="w-full py-2.5 px-4 rounded-lg bg-[#EE3775] hover:bg-[#d82c66] text-white font-semibold text-sm transition"
+              disabled={loggingIn}
+              className="w-full py-2.5 px-4 rounded-lg bg-[#EE3775] hover:bg-[#d82c66] disabled:opacity-60 text-white font-semibold text-sm transition"
             >
-              Sign In
+              {loggingIn ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
         </div>
@@ -184,7 +166,7 @@ export default function AdminPage() {
           <div>
             <h1 className="text-2xl font-bold text-[#111C33]">7Delights Content Editor</h1>
             <p className="text-sm text-gray-500">
-              Changes saved here automatically deploy to 7delights.com
+              Changes saved here update 7delights.com immediately
             </p>
           </div>
           <div className="flex items-center gap-3">
