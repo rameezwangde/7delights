@@ -172,7 +172,7 @@ export default defineConfig({
         format: "json",
         ui: {
           allowedActions: { create: false, delete: false },
-          router: () => "/#about",
+          router: () => "/about",
         },
         fields: [
           { type: "string", name: "eyebrow", label: "Eyebrow Text" },
