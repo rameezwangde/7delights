@@ -121,6 +121,48 @@ export default defineConfig({
               { type: "string", name: "titleSuffix", label: "Title Suffix" },
             ],
           },
+          {
+            type: "object",
+            name: "whyChooseUs",
+            label: "Why Choose Us Section",
+            fields: [
+              { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+              { type: "string", name: "title", label: "Section Title" },
+              { type: "string", name: "subtitle", label: "Subtitle", ui: { component: "textarea" } },
+            ],
+          },
+          {
+            type: "object",
+            name: "activities",
+            label: "Activities Section",
+            fields: [
+              { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+              { type: "string", name: "title", label: "Section Title" },
+              { type: "string", name: "subtitle", label: "Subtitle", ui: { component: "textarea" } },
+            ],
+          },
+          {
+            type: "object",
+            name: "howWeWork",
+            label: "How We Work Section",
+            fields: [
+              { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+              { type: "string", name: "title", label: "Section Title" },
+              { type: "string", name: "subtitle", label: "Subtitle", ui: { component: "textarea" } },
+            ],
+          },
+          {
+            type: "object",
+            name: "footer",
+            label: "Footer",
+            fields: [
+              { type: "string", name: "tagline", label: "Tagline", ui: { component: "textarea" } },
+              { type: "string", name: "phone", label: "Phone Number" },
+              { type: "string", name: "email", label: "Email Address" },
+              { type: "string", name: "address", label: "Address", ui: { component: "textarea" } },
+              { type: "string", name: "copyright", label: "Copyright Text" },
+            ],
+          },
         ],
       },
       {

@@ -27,5 +27,27 @@
     "titlePrefix": "Event & Party",
     "titleHighlight": "Services",
     "titleSuffix": "We Offer!"
+  },
+  "whyChooseUs": {
+    "eyebrow": "WHY CHOOSE US",
+    "title": "Why 7Delights?",
+    "subtitle": "We bring creativity, reliability, and joy to every celebration."
+  },
+  "activities": {
+    "eyebrow": "FUN & ENTERTAINMENT",
+    "title": "Popular Party Activities",
+    "subtitle": "Engaging activities and games for kids and adults alike."
+  },
+  "howWeWork": {
+    "eyebrow": "OUR PROCESS",
+    "title": "How We Work",
+    "subtitle": "Simple, stress-free planning from first call to celebration."
+  },
+  "footer": {
+    "tagline": "Making every occasion extra special with creative event planning, decor, and entertainment.",
+    "phone": "+919980029977",
+    "email": "info@7delights.com",
+    "address": "Bangalore, India",
+    "copyright": "© 2026 7Delights. All rights reserved."
   }
 }
