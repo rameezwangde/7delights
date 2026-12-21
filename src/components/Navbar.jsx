@@ -161,6 +161,12 @@ export default function Navbar({ currentPage = 'home' }) {
               +919980029977
             </a>
           </div>
+          <a
+            href="/admin/index.html"
+            className="ml-2 px-3.5 py-2 rounded-full border border-[#EE3775] text-[#EE3775] hover:bg-[#EE3775] hover:text-white text-[12px] font-bold uppercase tracking-wider transition-all duration-200"
+          >
+            Admin
+          </a>
         </div>
 
         {/* Mobile Hamburger Button */}
