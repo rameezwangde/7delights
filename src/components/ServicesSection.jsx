@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTina } from 'tinacms/dist/react';
 import {
   PartyPopper,
   Gem,
@@ -9,8 +10,28 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { HandDrawnHeart, TopLeftRays, RightCelebrationRays } from './Doodles';
+import homeContent from '../../content/home/index.json';
+
+const SERVICES_QUERY = `
+  query home($relativePath: String!) {
+    home(relativePath: $relativePath) {
+      services {
+        eyebrow
+        titlePrefix
+        titleHighlight
+        titleSuffix
+      }
+    }
+  }
+`;
 
 export default function ServicesSection() {
+  const { data } = useTina({
+    query: SERVICES_QUERY,
+    variables: { relativePath: 'index.json' },
+    data: { home: homeContent },
+  });
+  const servicesContent = data?.home?.services || homeContent.services;
   const services = [
     {
       title: 'Birthday Party Decoration',
@@ -84,7 +105,7 @@ export default function ServicesSection() {
           <div className="inline-flex items-center space-x-3 mb-3">
             <div className="h-[1px] w-10 sm:w-12 bg-[#D4DCE6]" />
             <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.24em] text-[#3E4F6C] uppercase font-sans">
-              WHAT WE DO
+              {servicesContent.eyebrow}
             </span>
             <div className="h-[1px] w-10 sm:w-12 bg-[#D4DCE6]" />
           </div>
@@ -94,11 +115,11 @@ export default function ServicesSection() {
             <TopLeftRays className="absolute -top-6 -left-8 sm:-top-7 sm:-left-10 w-9 h-9 sm:w-10 sm:h-10 hidden sm:block" />
             
             <h2 className="font-serif-title text-[36px] sm:text-[46px] lg:text-[52px] font-medium text-[#111C33] tracking-[-0.02em] leading-tight">
-              Event & Party
+              {servicesContent.titlePrefix}
             </h2>
             
             <span className="relative font-script-title text-[42px] sm:text-[54px] lg:text-[62px] font-bold text-[#EE3775] leading-none inline-block px-1">
-              Services
+              {servicesContent.titleHighlight}
               {/* Hand-drawn Pink Heart above Services */}
               <div className="absolute -top-4 right-0 translate-x-2">
                 <HandDrawnHeart className="w-7 h-7 sm:w-8 sm:h-8" />
@@ -106,7 +127,7 @@ export default function ServicesSection() {
             </span>
 
             <h2 className="font-serif-title text-[36px] sm:text-[46px] lg:text-[52px] font-medium text-[#111C33] tracking-[-0.02em] leading-tight">
-              We Offer!
+              {servicesContent.titleSuffix}
             </h2>
 
             <RightCelebrationRays className="absolute -top-4 -right-8 sm:-top-5 sm:-right-10 w-9 h-9 hidden sm:block" />

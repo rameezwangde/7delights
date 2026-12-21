@@ -21,5 +21,11 @@
     "eyebrow": "LET’S PLAN TOGETHER",
     "titleLine1": "Your Next Celebration",
     "titleLine2": "Starts Here"
+  },
+  "services": {
+    "eyebrow": "WHAT WE DO",
+    "titlePrefix": "Event & Party",
+    "titleHighlight": "Services",
+    "titleSuffix": "We Offer!"
   }
 }

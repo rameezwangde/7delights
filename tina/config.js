@@ -110,6 +110,17 @@ export default defineConfig({
               { type: "string", name: "titleLine2", label: "Title Line 2 (Script)" },
             ],
           },
+          {
+            type: "object",
+            name: "services",
+            label: "Services Section",
+            fields: [
+              { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+              { type: "string", name: "titlePrefix", label: "Title Prefix" },
+              { type: "string", name: "titleHighlight", label: "Title Highlight (Script)" },
+              { type: "string", name: "titleSuffix", label: "Title Suffix" },
+            ],
+          },
         ],
       },
       {
