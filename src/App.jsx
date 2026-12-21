@@ -108,7 +108,8 @@ export default function App() {
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.toLowerCase();
-      if (hash === '#about' || hash === '#/about') {
+      const path = window.location.pathname.toLowerCase();
+      if (hash === '#about' || hash === '#/about' || path === '/about') {
         setCurrentPage('about');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (
