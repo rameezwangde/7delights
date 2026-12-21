@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTina } from 'tinacms/dist/react';
 import {
   Sparkles,
   Calendar,
@@ -15,9 +16,28 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { GoldUnderline, HandDrawnHeart } from '../components/Doodles';
+import aboutContent from '../../content/pages/about.json';
+
+const PAGE_QUERY = `
+  query page($relativePath: String!) {
+    page(relativePath: $relativePath) {
+      title
+      eyebrow
+      subtitle
+      heroImage
+      description
+    }
+  }
+`;
 
 function AboutPage() {
   const [openFaq, setOpenFaq] = useState(0);
+  const { data } = useTina({
+    query: PAGE_QUERY,
+    variables: { relativePath: 'about.json' },
+    data: { page: aboutContent },
+  });
+  const page = data?.page || aboutContent;
 
   const values = [
     {
@@ -115,7 +135,7 @@ function AboutPage() {
           <div className="inline-flex items-center space-x-2.5 mb-3.5">
             <span className="w-6 h-[1.5px] bg-[#EE3775]" />
             <span className="text-[12px] sm:text-[13px] font-bold tracking-[0.2em] text-[#EE3775] uppercase font-sans">
-              ESTABLISHED IN 2008 • BANGALORE
+              {page.eyebrow || 'ESTABLISHED IN 2008 • BANGALORE'}
             </span>
             <span className="w-6 h-[1.5px] bg-[#EE3775]" />
           </div>
@@ -131,7 +151,7 @@ function AboutPage() {
           </h1>
 
           <p className="text-[16px] sm:text-[18px] text-[#5A6E85] max-w-2xl mx-auto leading-relaxed">
-            Bangalore's finest party planners and event stylists, creating milestone memories and dream decor across Karnataka.
+            {page.subtitle || "Bangalore's finest party planners and event stylists, creating milestone memories and dream decor across Karnataka."}
           </p>
         </div>
       </section>
