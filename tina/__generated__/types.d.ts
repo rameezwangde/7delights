@@ -86,6 +86,8 @@ export type Query = {
   document: DocumentNode;
   home: Home;
   homeConnection: HomeConnection;
+  page: Page;
+  pageConnection: PageConnection;
 };
 
 
@@ -124,8 +126,24 @@ export type QueryHomeConnectionArgs = {
   filter?: InputMaybe<HomeFilter>;
 };
 
+
+export type QueryPageArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryPageConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<PageFilter>;
+};
+
 export type DocumentFilter = {
   home?: InputMaybe<HomeFilter>;
+  page?: InputMaybe<PageFilter>;
 };
 
 export type DocumentConnectionEdges = {
@@ -165,10 +183,31 @@ export type CollectionDocumentsArgs = {
   folder?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type DocumentNode = Home | Folder;
+export type DocumentNode = Home | Page | Folder;
 
 export type HomeHero = {
   __typename?: 'HomeHero';
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  titleLine1?: Maybe<Scalars['String']['output']>;
+  titleLine2?: Maybe<Scalars['String']['output']>;
+  titleLine3?: Maybe<Scalars['String']['output']>;
+  subtitle?: Maybe<Scalars['String']['output']>;
+  primaryButtonText?: Maybe<Scalars['String']['output']>;
+  secondaryButtonText?: Maybe<Scalars['String']['output']>;
+  phoneNumber?: Maybe<Scalars['String']['output']>;
+  heroImage?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomeAbout = {
+  __typename?: 'HomeAbout';
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  titleLine1?: Maybe<Scalars['String']['output']>;
+  titleLine2?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomeCta = {
+  __typename?: 'HomeCta';
   eyebrow?: Maybe<Scalars['String']['output']>;
   titleLine1?: Maybe<Scalars['String']['output']>;
   titleLine2?: Maybe<Scalars['String']['output']>;
@@ -177,6 +216,8 @@ export type HomeHero = {
 export type Home = Node & Document & {
   __typename?: 'Home';
   hero?: Maybe<HomeHero>;
+  about?: Maybe<HomeAbout>;
+  cta?: Maybe<HomeCta>;
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
@@ -189,7 +230,33 @@ export type StringFilter = {
   in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
+export type ImageFilter = {
+  startsWith?: InputMaybe<Scalars['String']['input']>;
+  eq?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type HomeHeroFilter = {
+  eyebrow?: InputMaybe<StringFilter>;
+  titleLine1?: InputMaybe<StringFilter>;
+  titleLine2?: InputMaybe<StringFilter>;
+  titleLine3?: InputMaybe<StringFilter>;
+  subtitle?: InputMaybe<StringFilter>;
+  primaryButtonText?: InputMaybe<StringFilter>;
+  secondaryButtonText?: InputMaybe<StringFilter>;
+  phoneNumber?: InputMaybe<StringFilter>;
+  heroImage?: InputMaybe<ImageFilter>;
+};
+
+export type HomeAboutFilter = {
+  eyebrow?: InputMaybe<StringFilter>;
+  titleLine1?: InputMaybe<StringFilter>;
+  titleLine2?: InputMaybe<StringFilter>;
+  description?: InputMaybe<StringFilter>;
+};
+
+export type HomeCtaFilter = {
   eyebrow?: InputMaybe<StringFilter>;
   titleLine1?: InputMaybe<StringFilter>;
   titleLine2?: InputMaybe<StringFilter>;
@@ -197,6 +264,8 @@ export type HomeHeroFilter = {
 
 export type HomeFilter = {
   hero?: InputMaybe<HomeHeroFilter>;
+  about?: InputMaybe<HomeAboutFilter>;
+  cta?: InputMaybe<HomeCtaFilter>;
 };
 
 export type HomeConnectionEdges = {
@@ -212,6 +281,39 @@ export type HomeConnection = Connection & {
   edges?: Maybe<Array<Maybe<HomeConnectionEdges>>>;
 };
 
+export type Page = Node & Document & {
+  __typename?: 'Page';
+  title: Scalars['String']['output'];
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  subtitle?: Maybe<Scalars['String']['output']>;
+  heroImage?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type PageFilter = {
+  title?: InputMaybe<StringFilter>;
+  eyebrow?: InputMaybe<StringFilter>;
+  subtitle?: InputMaybe<StringFilter>;
+  heroImage?: InputMaybe<ImageFilter>;
+  description?: InputMaybe<StringFilter>;
+};
+
+export type PageConnectionEdges = {
+  __typename?: 'PageConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Page>;
+};
+
+export type PageConnection = Connection & {
+  __typename?: 'PageConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<PageConnectionEdges>>>;
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   addPendingDocument: DocumentNode;
@@ -221,6 +323,8 @@ export type Mutation = {
   createFolder: DocumentNode;
   updateHome: Home;
   createHome: Home;
+  updatePage: Page;
+  createPage: Page;
 };
 
 
@@ -268,16 +372,49 @@ export type MutationCreateHomeArgs = {
   params: HomeMutation;
 };
 
+
+export type MutationUpdatePageArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PageMutation;
+};
+
+
+export type MutationCreatePageArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PageMutation;
+};
+
 export type DocumentUpdateMutation = {
   home?: InputMaybe<HomeMutation>;
+  page?: InputMaybe<PageMutation>;
   relativePath?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type DocumentMutation = {
   home?: InputMaybe<HomeMutation>;
+  page?: InputMaybe<PageMutation>;
 };
 
 export type HomeHeroMutation = {
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  titleLine1?: InputMaybe<Scalars['String']['input']>;
+  titleLine2?: InputMaybe<Scalars['String']['input']>;
+  titleLine3?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  primaryButtonText?: InputMaybe<Scalars['String']['input']>;
+  secondaryButtonText?: InputMaybe<Scalars['String']['input']>;
+  phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  heroImage?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomeAboutMutation = {
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  titleLine1?: InputMaybe<Scalars['String']['input']>;
+  titleLine2?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomeCtaMutation = {
   eyebrow?: InputMaybe<Scalars['String']['input']>;
   titleLine1?: InputMaybe<Scalars['String']['input']>;
   titleLine2?: InputMaybe<Scalars['String']['input']>;
@@ -285,9 +422,26 @@ export type HomeHeroMutation = {
 
 export type HomeMutation = {
   hero?: InputMaybe<HomeHeroMutation>;
+  about?: InputMaybe<HomeAboutMutation>;
+  cta?: InputMaybe<HomeCtaMutation>;
+};
+
+export type PageMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  heroImage?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type StringFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
+
+export type ImageFilter = {
   startsWith?: string | null | undefined;
   eq?: string | null | undefined;
   exists?: boolean | null | undefined;
@@ -298,20 +452,51 @@ export type HomeHeroFilter = {
   eyebrow?: StringFilter | null | undefined;
   titleLine1?: StringFilter | null | undefined;
   titleLine2?: StringFilter | null | undefined;
+  titleLine3?: StringFilter | null | undefined;
+  subtitle?: StringFilter | null | undefined;
+  primaryButtonText?: StringFilter | null | undefined;
+  secondaryButtonText?: StringFilter | null | undefined;
+  phoneNumber?: StringFilter | null | undefined;
+  heroImage?: ImageFilter | null | undefined;
+};
+
+export type HomeAboutFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  titleLine1?: StringFilter | null | undefined;
+  titleLine2?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+};
+
+export type HomeCtaFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  titleLine1?: StringFilter | null | undefined;
+  titleLine2?: StringFilter | null | undefined;
 };
 
 export type HomeFilter = {
   hero?: HomeHeroFilter | null | undefined;
+  about?: HomeAboutFilter | null | undefined;
+  cta?: HomeCtaFilter | null | undefined;
 };
 
-export type HomePartsFragment = { __typename: 'Home', hero: { __typename: 'HomeHero', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null } | null };
+export type PageFilter = {
+  title?: StringFilter | null | undefined;
+  eyebrow?: StringFilter | null | undefined;
+  subtitle?: StringFilter | null | undefined;
+  heroImage?: ImageFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+};
+
+export type HomePartsFragment = { __typename: 'Home', hero: { __typename: 'HomeHero', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null, titleLine3: string | null, subtitle: string | null, primaryButtonText: string | null, secondaryButtonText: string | null, phoneNumber: string | null, heroImage: string | null } | null, about: { __typename: 'HomeAbout', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null, description: string | null } | null, cta: { __typename: 'HomeCta', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null } | null };
+
+export type PagePartsFragment = { __typename: 'Page', title: string, eyebrow: string | null, subtitle: string | null, heroImage: string | null, description: string | null };
 
 export type HomeQueryVariables = Exact<{
   relativePath: string;
 }>;
 
 
-export type HomeQuery = { home: { __typename: 'Home', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero: { __typename: 'HomeHero', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null } | null } };
+export type HomeQuery = { home: { __typename: 'Home', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero: { __typename: 'HomeHero', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null, titleLine3: string | null, subtitle: string | null, primaryButtonText: string | null, secondaryButtonText: string | null, phoneNumber: string | null, heroImage: string | null } | null, about: { __typename: 'HomeAbout', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null, description: string | null } | null, cta: { __typename: 'HomeCta', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null } | null } };
 
 export type HomeConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -323,7 +508,26 @@ export type HomeConnectionQueryVariables = Exact<{
 }>;
 
 
-export type HomeConnectionQuery = { homeConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Home', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero: { __typename: 'HomeHero', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null } | null } | null } | null> | null } };
+export type HomeConnectionQuery = { homeConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Home', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero: { __typename: 'HomeHero', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null, titleLine3: string | null, subtitle: string | null, primaryButtonText: string | null, secondaryButtonText: string | null, phoneNumber: string | null, heroImage: string | null } | null, about: { __typename: 'HomeAbout', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null, description: string | null } | null, cta: { __typename: 'HomeCta', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null } | null } | null } | null> | null } };
+
+export type PageQueryVariables = Exact<{
+  relativePath: string;
+}>;
+
+
+export type PageQuery = { page: { __typename: 'Page', id: string, title: string, eyebrow: string | null, subtitle: string | null, heroImage: string | null, description: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+
+export type PageConnectionQueryVariables = Exact<{
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: PageFilter | null | undefined;
+}>;
+
+
+export type PageConnectionQuery = { pageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Page', id: string, title: string, eyebrow: string | null, subtitle: string | null, heroImage: string | null, description: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
 export const HomePartsFragmentDoc = gql`
     fragment HomeParts on Home {
@@ -333,7 +537,36 @@ export const HomePartsFragmentDoc = gql`
     eyebrow
     titleLine1
     titleLine2
+    titleLine3
+    subtitle
+    primaryButtonText
+    secondaryButtonText
+    phoneNumber
+    heroImage
   }
+  about {
+    __typename
+    eyebrow
+    titleLine1
+    titleLine2
+    description
+  }
+  cta {
+    __typename
+    eyebrow
+    titleLine1
+    titleLine2
+  }
+}
+    `;
+export const PagePartsFragmentDoc = gql`
+    fragment PageParts on Page {
+  __typename
+  title
+  eyebrow
+  subtitle
+  heroImage
+  description
 }
     `;
 export const HomeDocument = gql`
@@ -393,6 +626,63 @@ export const HomeConnectionDocument = gql`
   }
 }
     ${HomePartsFragmentDoc}`;
+export const PageDocument = gql`
+    query page($relativePath: String!) {
+  page(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PageParts
+  }
+}
+    ${PagePartsFragmentDoc}`;
+export const PageConnectionDocument = gql`
+    query pageConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PageFilter) {
+  pageConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PageParts
+      }
+    }
+  }
+}
+    ${PagePartsFragmentDoc}`;
 export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R>
   export function getSdk<C>(requester: Requester<C>) {
     return {
@@ -401,6 +691,12 @@ export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) 
       },
     homeConnection(variables?: HomeConnectionQueryVariables, options?: C): Promise<{data: HomeConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: HomeConnectionQueryVariables, query: string}> {
         return requester<{data: HomeConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: HomeConnectionQueryVariables, query: string}, HomeConnectionQueryVariables>(HomeConnectionDocument, variables, options);
+      },
+    page(variables: PageQueryVariables, options?: C): Promise<{data: PageQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PageQueryVariables, query: string}> {
+        return requester<{data: PageQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PageQueryVariables, query: string}, PageQueryVariables>(PageDocument, variables, options);
+      },
+    pageConnection(variables?: PageConnectionQueryVariables, options?: C): Promise<{data: PageConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PageConnectionQueryVariables, query: string}> {
+        return requester<{data: PageConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PageConnectionQueryVariables, query: string}, PageConnectionQueryVariables>(PageConnectionDocument, variables, options);
       }
     };
   }

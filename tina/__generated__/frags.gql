@@ -5,5 +5,33 @@ fragment HomeParts on Home {
     eyebrow
     titleLine1
     titleLine2
+    titleLine3
+    subtitle
+    primaryButtonText
+    secondaryButtonText
+    phoneNumber
+    heroImage
   }
+  about {
+    __typename
+    eyebrow
+    titleLine1
+    titleLine2
+    description
+  }
+  cta {
+    __typename
+    eyebrow
+    titleLine1
+    titleLine2
+  }
+}
+
+fragment PageParts on Page {
+  __typename
+  title
+  eyebrow
+  subtitle
+  heroImage
+  description
 }

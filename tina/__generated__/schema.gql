@@ -59,10 +59,13 @@ type Query {
   document(collection: String, relativePath: String): DocumentNode!
   home(relativePath: String): Home!
   homeConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: HomeFilter): HomeConnection!
+  page(relativePath: String): Page!
+  pageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PageFilter): PageConnection!
 }
 
 input DocumentFilter {
   home: HomeFilter
+  page: PageFilter
 }
 
 type DocumentConnectionEdges {
@@ -88,9 +91,28 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Home | Folder
+union DocumentNode = Home | Page | Folder
 
 type HomeHero {
+  eyebrow: String
+  titleLine1: String
+  titleLine2: String
+  titleLine3: String
+  subtitle: String
+  primaryButtonText: String
+  secondaryButtonText: String
+  phoneNumber: String
+  heroImage: String
+}
+
+type HomeAbout {
+  eyebrow: String
+  titleLine1: String
+  titleLine2: String
+  description: String
+}
+
+type HomeCta {
   eyebrow: String
   titleLine1: String
   titleLine2: String
@@ -98,6 +120,8 @@ type HomeHero {
 
 type Home implements Node & Document {
   hero: HomeHero
+  about: HomeAbout
+  cta: HomeCta
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -110,7 +134,33 @@ input StringFilter {
   in: [String]
 }
 
+input ImageFilter {
+  startsWith: String
+  eq: String
+  exists: Boolean
+  in: [String]
+}
+
 input HomeHeroFilter {
+  eyebrow: StringFilter
+  titleLine1: StringFilter
+  titleLine2: StringFilter
+  titleLine3: StringFilter
+  subtitle: StringFilter
+  primaryButtonText: StringFilter
+  secondaryButtonText: StringFilter
+  phoneNumber: StringFilter
+  heroImage: ImageFilter
+}
+
+input HomeAboutFilter {
+  eyebrow: StringFilter
+  titleLine1: StringFilter
+  titleLine2: StringFilter
+  description: StringFilter
+}
+
+input HomeCtaFilter {
   eyebrow: StringFilter
   titleLine1: StringFilter
   titleLine2: StringFilter
@@ -118,6 +168,8 @@ input HomeHeroFilter {
 
 input HomeFilter {
   hero: HomeHeroFilter
+  about: HomeAboutFilter
+  cta: HomeCtaFilter
 }
 
 type HomeConnectionEdges {
@@ -131,6 +183,36 @@ type HomeConnection implements Connection {
   edges: [HomeConnectionEdges]
 }
 
+type Page implements Node & Document {
+  title: String!
+  eyebrow: String
+  subtitle: String
+  heroImage: String
+  description: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input PageFilter {
+  title: StringFilter
+  eyebrow: StringFilter
+  subtitle: StringFilter
+  heroImage: ImageFilter
+  description: StringFilter
+}
+
+type PageConnectionEdges {
+  cursor: String!
+  node: Page
+}
+
+type PageConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [PageConnectionEdges]
+}
+
 type Mutation {
   addPendingDocument(collection: String!, relativePath: String!, template: String): DocumentNode!
   updateDocument(collection: String, relativePath: String!, params: DocumentUpdateMutation!): DocumentNode!
@@ -139,18 +221,41 @@ type Mutation {
   createFolder(collection: String, relativePath: String!): DocumentNode!
   updateHome(relativePath: String!, params: HomeMutation!): Home!
   createHome(relativePath: String!, params: HomeMutation!): Home!
+  updatePage(relativePath: String!, params: PageMutation!): Page!
+  createPage(relativePath: String!, params: PageMutation!): Page!
 }
 
 input DocumentUpdateMutation {
   home: HomeMutation
+  page: PageMutation
   relativePath: String
 }
 
 input DocumentMutation {
   home: HomeMutation
+  page: PageMutation
 }
 
 input HomeHeroMutation {
+  eyebrow: String
+  titleLine1: String
+  titleLine2: String
+  titleLine3: String
+  subtitle: String
+  primaryButtonText: String
+  secondaryButtonText: String
+  phoneNumber: String
+  heroImage: String
+}
+
+input HomeAboutMutation {
+  eyebrow: String
+  titleLine1: String
+  titleLine2: String
+  description: String
+}
+
+input HomeCtaMutation {
   eyebrow: String
   titleLine1: String
   titleLine2: String
@@ -158,6 +263,16 @@ input HomeHeroMutation {
 
 input HomeMutation {
   hero: HomeHeroMutation
+  about: HomeAboutMutation
+  cta: HomeCtaMutation
+}
+
+input PageMutation {
+  title: String
+  eyebrow: String
+  subtitle: String
+  heroImage: String
+  description: String
 }
 
 schema {
