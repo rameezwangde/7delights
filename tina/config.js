@@ -166,6 +166,23 @@ export default defineConfig({
         ],
       },
       {
+        name: "aboutPage",
+        label: "About Us Page",
+        path: "content/about",
+        format: "json",
+        ui: {
+          allowedActions: { create: false, delete: false },
+          router: () => "/#about",
+        },
+        fields: [
+          { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+          { type: "string", name: "title", label: "Page Title" },
+          { type: "string", name: "subtitle", label: "Subtitle", ui: { component: "textarea" } },
+          { type: "image", name: "heroImage", label: "Banner Image" },
+          { type: "string", name: "description", label: "Main Content", ui: { component: "textarea" } },
+        ],
+      },
+      {
         name: "page",
         label: "Pages",
         path: "content/pages",

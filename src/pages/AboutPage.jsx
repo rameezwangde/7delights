@@ -16,11 +16,11 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { GoldUnderline, HandDrawnHeart } from '../components/Doodles';
-import aboutContent from '../../content/pages/about.json';
+import aboutContent from '../../content/about/index.json';
 
-const PAGE_QUERY = `
-  query page($relativePath: String!) {
-    page(relativePath: $relativePath) {
+const ABOUT_PAGE_QUERY = `
+  query aboutPage($relativePath: String!) {
+    aboutPage(relativePath: $relativePath) {
       title
       eyebrow
       subtitle
@@ -33,11 +33,11 @@ const PAGE_QUERY = `
 function AboutPage() {
   const [openFaq, setOpenFaq] = useState(0);
   const { data } = useTina({
-    query: PAGE_QUERY,
-    variables: { relativePath: 'about.json' },
-    data: { page: aboutContent },
+    query: ABOUT_PAGE_QUERY,
+    variables: { relativePath: 'index.json' },
+    data: { aboutPage: aboutContent },
   });
-  const page = data?.page || aboutContent;
+  const page = data?.aboutPage || aboutContent;
 
   const values = [
     {
