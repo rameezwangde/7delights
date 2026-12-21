@@ -111,6 +111,19 @@ export default defineConfig({
           },
         ],
       },
+      {
+        name: "page",
+        label: "Pages",
+        path: "content/pages",
+        format: "json",
+        fields: [
+          { type: "string", name: "title", label: "Page Title", isTitle: true, required: true },
+          { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+          { type: "string", name: "subtitle", label: "Subtitle", ui: { component: "textarea" } },
+          { type: "image", name: "heroImage", label: "Banner Image" },
+          { type: "string", name: "description", label: "Main Content", ui: { component: "textarea" } },
+        ],
+      },
     ],
   },
 });
