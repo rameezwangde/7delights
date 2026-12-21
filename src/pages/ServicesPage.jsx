@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTina } from 'tinacms/dist/react';
 import {
   Sparkles,
   Phone,
@@ -13,10 +14,28 @@ import {
   Award,
 } from 'lucide-react';
 import { GoldUnderline, HandDrawnHeart } from '../components/Doodles';
+import servicesContent from '../../content/services/index.json';
+
+const SERVICES_PAGE_QUERY = `
+  query servicesPage($relativePath: String!) {
+    servicesPage(relativePath: $relativePath) {
+      eyebrow
+      titlePrefix
+      titleHighlight
+      subtitle
+    }
+  }
+`;
 
 export default function ServicesPage() {
   const [activeTab, setActiveTab] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const { data } = useTina({
+    query: SERVICES_PAGE_QUERY,
+    variables: { relativePath: 'index.json' },
+    data: { servicesPage: servicesContent },
+  });
+  const page = data?.servicesPage || servicesContent;
 
   // 21 Scraped Activity Counters directly from 7delights/activities-artists/
   const activities = [
@@ -297,15 +316,15 @@ export default function ServicesPage() {
           <div className="inline-flex items-center space-x-2.5 mb-2.5">
             <span className="w-6 h-[1.5px] bg-[#EE3775]" />
             <span className="text-[12px] sm:text-[13px] font-bold tracking-[0.2em] text-[#EE3775] uppercase font-sans">
-              ACTIVITIES & ARTISTS • BANGALORE
+              {page.eyebrow}
             </span>
             <span className="w-6 h-[1.5px] bg-[#EE3775]" />
           </div>
 
           <h1 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-[#111A2E] font-serif leading-[1.12] mb-3">
-            7delights Activities & Artists Organisers for{' '}
+            {page.titlePrefix}{' '}
             <span className="text-[#EE3775] relative inline-block font-dancing font-normal text-[38px] sm:text-[52px] lg:text-[60px]">
-              Events Bangalore
+              {page.titleHighlight}
               <div className="absolute -bottom-2 left-0 w-full overflow-visible">
                 <GoldUnderline className="w-full h-3.5 text-[#F5A623]" />
               </div>
@@ -313,7 +332,7 @@ export default function ServicesPage() {
           </h1>
 
           <p className="text-[14.5px] sm:text-[16px] text-[#5A6E85] max-w-2xl mx-auto leading-relaxed">
-            Welcome to the home of exemplary party entertainment. Discover 21+ live activities, artisanal stalls, and interactive masterclasses to make your guests feel happy and amazed.
+            {page.subtitle}
           </p>
 
           {/* Search Bar */}

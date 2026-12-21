@@ -195,6 +195,22 @@ export default defineConfig({
           { type: "string", name: "description", label: "Main Content", ui: { component: "textarea" } },
         ],
       },
+      {
+        name: "servicesPage",
+        label: "Services Page",
+        path: "content/services",
+        format: "json",
+        ui: {
+          allowedActions: { create: false, delete: false },
+          router: () => "/services",
+        },
+        fields: [
+          { type: "string", name: "eyebrow", label: "Eyebrow Text" },
+          { type: "string", name: "titlePrefix", label: "Title Prefix" },
+          { type: "string", name: "titleHighlight", label: "Title Highlight (Script)" },
+          { type: "string", name: "subtitle", label: "Subtitle", ui: { component: "textarea" } },
+        ],
+      },
     ],
   },
 });

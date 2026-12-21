@@ -1060,7 +1060,7 @@ export default function App() {
       ) {
         setCurrentPage('balloon-modeling');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (hash === '#services' || hash === '#/services') {
+      } else if (hash === '#services' || hash === '#/services' || path === '/services') {
         setCurrentPage('services');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (
