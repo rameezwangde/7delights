@@ -1,5 +1,21 @@
 import React from 'react';
+import { useTina } from 'tinacms/dist/react';
 import { ArrowRight } from 'lucide-react';
+import homeContent from '../../content/home/index.json';
+
+const ABOUT_QUERY = `
+  query home($relativePath: String!) {
+    home(relativePath: $relativePath) {
+      about {
+        eyebrow
+        titleLine1
+        titleLine2
+        description
+        image
+      }
+    }
+  }
+`;
 import {
   CreativePlanningIcon,
   EndToEndManagementIcon,
@@ -14,6 +30,12 @@ import {
 import { HandDrawnHeart } from './Doodles';
 
 export default function AboutSection() {
+  const { data } = useTina({
+    query: ABOUT_QUERY,
+    variables: { relativePath: 'index.json' },
+    data: { home: homeContent },
+  });
+  const about = data?.home?.about || homeContent.about;
   const features = [
     {
       title: 'Creative',
@@ -96,7 +118,7 @@ export default function AboutSection() {
               {/* Collage Image Container */}
               <div className="relative w-full rounded-3xl overflow-visible transition-transform duration-300 hover:scale-[1.01]">
                 <img
-                  src="/assets/about-collage-full.png"
+                  src={about.image || '/assets/about-collage-full.png'}
                   alt="7Delights Event Showcase - Birthday setup, luxury dining table and floral canopy"
                   className="w-full h-auto object-contain drop-shadow-[0_12px_35px_rgba(238,55,117,0.08)] pointer-events-none select-none"
                 />
@@ -114,7 +136,7 @@ export default function AboutSection() {
             {/* Eyebrow: WHO WE ARE */}
             <div className="flex items-center space-x-3 mb-4 sm:mb-5">
               <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.24em] text-[#3E4F6C] uppercase font-sans">
-                WHO WE ARE
+                {about.eyebrow}
               </span>
               <div className="h-[1px] w-14 lg:w-20 bg-[#D4DCE6]" />
             </div>
@@ -124,13 +146,13 @@ export default function AboutSection() {
               
               {/* Line 1: We Create */}
               <h2 className="font-serif-title text-[46px] sm:text-[56px] lg:text-[60px] xl:text-[66px] font-medium text-[#111C33] tracking-[-0.02em] leading-[1.05]">
-                We Create
+                {about.titleLine1}
               </h2>
 
               {/* Line 2: Happier Moments + Pink Heart Doodle */}
               <div className="relative -mt-2 sm:-mt-2.5 flex items-center">
                 <span className="font-script-title text-[52px] sm:text-[66px] lg:text-[72px] xl:text-[80px] font-bold text-[#EE3775] leading-[0.92] tracking-wide inline-block py-0.5">
-                  Happier Moments
+                  {about.titleLine2}
                 </span>
                 
                 {/* Hand-drawn Pink Heart beside headline */}

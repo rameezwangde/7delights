@@ -97,6 +97,7 @@ export default defineConfig({
               { type: "string", name: "titleLine1", label: "Title Line 1" },
               { type: "string", name: "titleLine2", label: "Title Line 2 (Script)" },
               { type: "string", name: "description", label: "Description", ui: { component: "textarea" } },
+              { type: "image", name: "image", label: "About Collage Image" },
             ],
           },
           {
