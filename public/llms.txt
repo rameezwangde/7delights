@@ -1,0 +1,12 @@
+# 7Delights
+
+> 7Delights is an event planning, party decor, and entertainment company based in Bangalore, India, established in 2008. We plan, decorate, and manage birthdays, weddings, corporate events, and celebrations.
+
+## Key Pages
+- [Home](https://www.7delights.com/): Overview of services, activities, and event planning process.
+- [About Us](https://www.7delights.com/about): Our story, values, and experience since 2008.
+- [Services](https://www.7delights.com/services): Birthday party decoration, wedding planning, corporate events, kids party activities, live stalls, and entertainment.
+- [Gallery](https://www.7delights.com/gallery): Photos from recent events and celebrations.
+- [Videos](https://www.7delights.com/videos): Event highlight videos.
+- [Blog](https://www.7delights.com/blog): Party planning tips and celebration ideas.
+- [Contact](https://www.7delights.com/contact): Bookings and event inquiries (+91 99800 29977).
