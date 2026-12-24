@@ -1071,16 +1071,16 @@ export default function App() {
       ) {
         setCurrentPage('amusements');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (hash === '#contact' || hash === '#/contact') {
+      } else if (hash === '#contact' || hash === '#/contact' || path === '/contact') {
         setCurrentPage('contact');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (hash === '#videos' || hash === '#/videos') {
+      } else if (hash === '#videos' || hash === '#/videos' || path === '/videos') {
         setCurrentPage('videos');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (hash === '#gallery' || hash === '#/gallery') {
+      } else if (hash === '#gallery' || hash === '#/gallery' || path === '/gallery') {
         setCurrentPage('gallery');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (hash === '#blog' || hash === '#/blog') {
+      } else if (hash === '#blog' || hash === '#/blog' || path === '/blog') {
         setCurrentPage('blog');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
