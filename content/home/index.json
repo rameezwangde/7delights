@@ -8,14 +8,14 @@
     "primaryButtonText": "BOOK NOW",
     "secondaryButtonText": "CALL US",
     "phoneNumber": "+919980029977",
-    "heroImage": "/uploads/assets/event-55pct.png"
+    "heroImage": "/assets/event-55pct.png"
   },
   "about": {
     "eyebrow": "WHO WE ARE",
     "titleLine1": "We Create",
     "titleLine2": "Happier Moments",
     "description": "At 7Delights, we turn your special moments into unforgettable memories with creative themes, vibrant entertainment, and seamless event management.",
-    "image": "/uploads/assets/about-collage-full.png"
+    "image": "/assets/about-collage-full.png"
   },
   "cta": {
     "eyebrow": "LET’S PLAN TOGETHER",
