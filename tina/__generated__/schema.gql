@@ -59,13 +59,31 @@ type Query {
   document(collection: String, relativePath: String): DocumentNode!
   home(relativePath: String): Home!
   homeConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: HomeFilter): HomeConnection!
+  aboutPage(relativePath: String): AboutPage!
+  aboutPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: AboutPageFilter): AboutPageConnection!
   page(relativePath: String): Page!
   pageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PageFilter): PageConnection!
+  servicesPage(relativePath: String): ServicesPage!
+  servicesPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: ServicesPageFilter): ServicesPageConnection!
+  blogPage(relativePath: String): BlogPage!
+  blogPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: BlogPageFilter): BlogPageConnection!
+  galleryPage(relativePath: String): GalleryPage!
+  galleryPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: GalleryPageFilter): GalleryPageConnection!
+  videosPage(relativePath: String): VideosPage!
+  videosPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: VideosPageFilter): VideosPageConnection!
+  contactPage(relativePath: String): ContactPage!
+  contactPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: ContactPageFilter): ContactPageConnection!
 }
 
 input DocumentFilter {
   home: HomeFilter
+  aboutPage: AboutPageFilter
   page: PageFilter
+  servicesPage: ServicesPageFilter
+  blogPage: BlogPageFilter
+  galleryPage: GalleryPageFilter
+  videosPage: VideosPageFilter
+  contactPage: ContactPageFilter
 }
 
 type DocumentConnectionEdges {
@@ -91,7 +109,7 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Home | Page | Folder
+union DocumentNode = Home | AboutPage | Page | ServicesPage | BlogPage | GalleryPage | VideosPage | ContactPage | Folder
 
 type HomeHero {
   eyebrow: String
@@ -110,6 +128,7 @@ type HomeAbout {
   titleLine1: String
   titleLine2: String
   description: String
+  image: String
 }
 
 type HomeCta {
@@ -118,10 +137,48 @@ type HomeCta {
   titleLine2: String
 }
 
+type HomeServices {
+  eyebrow: String
+  titlePrefix: String
+  titleHighlight: String
+  titleSuffix: String
+}
+
+type HomeWhyChooseUs {
+  eyebrow: String
+  title: String
+  subtitle: String
+}
+
+type HomeActivities {
+  eyebrow: String
+  title: String
+  subtitle: String
+}
+
+type HomeHowWeWork {
+  eyebrow: String
+  title: String
+  subtitle: String
+}
+
+type HomeFooter {
+  tagline: String
+  phone: String
+  email: String
+  address: String
+  copyright: String
+}
+
 type Home implements Node & Document {
   hero: HomeHero
   about: HomeAbout
   cta: HomeCta
+  services: HomeServices
+  whyChooseUs: HomeWhyChooseUs
+  activities: HomeActivities
+  howWeWork: HomeHowWeWork
+  footer: HomeFooter
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -158,6 +215,7 @@ input HomeAboutFilter {
   titleLine1: StringFilter
   titleLine2: StringFilter
   description: StringFilter
+  image: ImageFilter
 }
 
 input HomeCtaFilter {
@@ -166,10 +224,48 @@ input HomeCtaFilter {
   titleLine2: StringFilter
 }
 
+input HomeServicesFilter {
+  eyebrow: StringFilter
+  titlePrefix: StringFilter
+  titleHighlight: StringFilter
+  titleSuffix: StringFilter
+}
+
+input HomeWhyChooseUsFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  subtitle: StringFilter
+}
+
+input HomeActivitiesFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  subtitle: StringFilter
+}
+
+input HomeHowWeWorkFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  subtitle: StringFilter
+}
+
+input HomeFooterFilter {
+  tagline: StringFilter
+  phone: StringFilter
+  email: StringFilter
+  address: StringFilter
+  copyright: StringFilter
+}
+
 input HomeFilter {
   hero: HomeHeroFilter
   about: HomeAboutFilter
   cta: HomeCtaFilter
+  services: HomeServicesFilter
+  whyChooseUs: HomeWhyChooseUsFilter
+  activities: HomeActivitiesFilter
+  howWeWork: HomeHowWeWorkFilter
+  footer: HomeFooterFilter
 }
 
 type HomeConnectionEdges {
@@ -181,6 +277,36 @@ type HomeConnection implements Connection {
   pageInfo: PageInfo!
   totalCount: Float!
   edges: [HomeConnectionEdges]
+}
+
+type AboutPage implements Node & Document {
+  eyebrow: String
+  title: String
+  subtitle: String
+  heroImage: String
+  description: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input AboutPageFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  subtitle: StringFilter
+  heroImage: ImageFilter
+  description: StringFilter
+}
+
+type AboutPageConnectionEdges {
+  cursor: String!
+  node: AboutPage
+}
+
+type AboutPageConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [AboutPageConnectionEdges]
 }
 
 type Page implements Node & Document {
@@ -213,6 +339,150 @@ type PageConnection implements Connection {
   edges: [PageConnectionEdges]
 }
 
+type ServicesPage implements Node & Document {
+  eyebrow: String
+  titlePrefix: String
+  titleHighlight: String
+  subtitle: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input ServicesPageFilter {
+  eyebrow: StringFilter
+  titlePrefix: StringFilter
+  titleHighlight: StringFilter
+  subtitle: StringFilter
+}
+
+type ServicesPageConnectionEdges {
+  cursor: String!
+  node: ServicesPage
+}
+
+type ServicesPageConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [ServicesPageConnectionEdges]
+}
+
+type BlogPage implements Node & Document {
+  eyebrow: String
+  title: String
+  subtitle: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input BlogPageFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  subtitle: StringFilter
+}
+
+type BlogPageConnectionEdges {
+  cursor: String!
+  node: BlogPage
+}
+
+type BlogPageConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [BlogPageConnectionEdges]
+}
+
+type GalleryPage implements Node & Document {
+  eyebrow: String
+  title: String
+  subtitle: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input GalleryPageFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  subtitle: StringFilter
+}
+
+type GalleryPageConnectionEdges {
+  cursor: String!
+  node: GalleryPage
+}
+
+type GalleryPageConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [GalleryPageConnectionEdges]
+}
+
+type VideosPageVideos {
+  title: String!
+  youtubeUrl: String!
+}
+
+type VideosPage implements Node & Document {
+  eyebrow: String
+  title: String
+  subtitle: String
+  videos: [VideosPageVideos]
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input VideosPageVideosFilter {
+  title: StringFilter
+  youtubeUrl: StringFilter
+}
+
+input VideosPageFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  subtitle: StringFilter
+  videos: VideosPageVideosFilter
+}
+
+type VideosPageConnectionEdges {
+  cursor: String!
+  node: VideosPage
+}
+
+type VideosPageConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [VideosPageConnectionEdges]
+}
+
+type ContactPage implements Node & Document {
+  eyebrow: String
+  title: String
+  subtitle: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input ContactPageFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  subtitle: StringFilter
+}
+
+type ContactPageConnectionEdges {
+  cursor: String!
+  node: ContactPage
+}
+
+type ContactPageConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [ContactPageConnectionEdges]
+}
+
 type Mutation {
   addPendingDocument(collection: String!, relativePath: String!, template: String): DocumentNode!
   updateDocument(collection: String, relativePath: String!, params: DocumentUpdateMutation!): DocumentNode!
@@ -221,19 +491,43 @@ type Mutation {
   createFolder(collection: String, relativePath: String!): DocumentNode!
   updateHome(relativePath: String!, params: HomeMutation!): Home!
   createHome(relativePath: String!, params: HomeMutation!): Home!
+  updateAboutPage(relativePath: String!, params: AboutPageMutation!): AboutPage!
+  createAboutPage(relativePath: String!, params: AboutPageMutation!): AboutPage!
   updatePage(relativePath: String!, params: PageMutation!): Page!
   createPage(relativePath: String!, params: PageMutation!): Page!
+  updateServicesPage(relativePath: String!, params: ServicesPageMutation!): ServicesPage!
+  createServicesPage(relativePath: String!, params: ServicesPageMutation!): ServicesPage!
+  updateBlogPage(relativePath: String!, params: BlogPageMutation!): BlogPage!
+  createBlogPage(relativePath: String!, params: BlogPageMutation!): BlogPage!
+  updateGalleryPage(relativePath: String!, params: GalleryPageMutation!): GalleryPage!
+  createGalleryPage(relativePath: String!, params: GalleryPageMutation!): GalleryPage!
+  updateVideosPage(relativePath: String!, params: VideosPageMutation!): VideosPage!
+  createVideosPage(relativePath: String!, params: VideosPageMutation!): VideosPage!
+  updateContactPage(relativePath: String!, params: ContactPageMutation!): ContactPage!
+  createContactPage(relativePath: String!, params: ContactPageMutation!): ContactPage!
 }
 
 input DocumentUpdateMutation {
   home: HomeMutation
+  aboutPage: AboutPageMutation
   page: PageMutation
+  servicesPage: ServicesPageMutation
+  blogPage: BlogPageMutation
+  galleryPage: GalleryPageMutation
+  videosPage: VideosPageMutation
+  contactPage: ContactPageMutation
   relativePath: String
 }
 
 input DocumentMutation {
   home: HomeMutation
+  aboutPage: AboutPageMutation
   page: PageMutation
+  servicesPage: ServicesPageMutation
+  blogPage: BlogPageMutation
+  galleryPage: GalleryPageMutation
+  videosPage: VideosPageMutation
+  contactPage: ContactPageMutation
 }
 
 input HomeHeroMutation {
@@ -253,6 +547,7 @@ input HomeAboutMutation {
   titleLine1: String
   titleLine2: String
   description: String
+  image: String
 }
 
 input HomeCtaMutation {
@@ -261,10 +556,56 @@ input HomeCtaMutation {
   titleLine2: String
 }
 
+input HomeServicesMutation {
+  eyebrow: String
+  titlePrefix: String
+  titleHighlight: String
+  titleSuffix: String
+}
+
+input HomeWhyChooseUsMutation {
+  eyebrow: String
+  title: String
+  subtitle: String
+}
+
+input HomeActivitiesMutation {
+  eyebrow: String
+  title: String
+  subtitle: String
+}
+
+input HomeHowWeWorkMutation {
+  eyebrow: String
+  title: String
+  subtitle: String
+}
+
+input HomeFooterMutation {
+  tagline: String
+  phone: String
+  email: String
+  address: String
+  copyright: String
+}
+
 input HomeMutation {
   hero: HomeHeroMutation
   about: HomeAboutMutation
   cta: HomeCtaMutation
+  services: HomeServicesMutation
+  whyChooseUs: HomeWhyChooseUsMutation
+  activities: HomeActivitiesMutation
+  howWeWork: HomeHowWeWorkMutation
+  footer: HomeFooterMutation
+}
+
+input AboutPageMutation {
+  eyebrow: String
+  title: String
+  subtitle: String
+  heroImage: String
+  description: String
 }
 
 input PageMutation {
@@ -273,6 +614,43 @@ input PageMutation {
   subtitle: String
   heroImage: String
   description: String
+}
+
+input ServicesPageMutation {
+  eyebrow: String
+  titlePrefix: String
+  titleHighlight: String
+  subtitle: String
+}
+
+input BlogPageMutation {
+  eyebrow: String
+  title: String
+  subtitle: String
+}
+
+input GalleryPageMutation {
+  eyebrow: String
+  title: String
+  subtitle: String
+}
+
+input VideosPageVideosMutation {
+  title: String
+  youtubeUrl: String
+}
+
+input VideosPageMutation {
+  eyebrow: String
+  title: String
+  subtitle: String
+  videos: [VideosPageVideosMutation]
+}
+
+input ContactPageMutation {
+  eyebrow: String
+  title: String
+  subtitle: String
 }
 
 schema {

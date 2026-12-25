@@ -18,6 +18,7 @@ fragment HomeParts on Home {
     titleLine1
     titleLine2
     description
+    image
   }
   cta {
     __typename
@@ -25,6 +26,48 @@ fragment HomeParts on Home {
     titleLine1
     titleLine2
   }
+  services {
+    __typename
+    eyebrow
+    titlePrefix
+    titleHighlight
+    titleSuffix
+  }
+  whyChooseUs {
+    __typename
+    eyebrow
+    title
+    subtitle
+  }
+  activities {
+    __typename
+    eyebrow
+    title
+    subtitle
+  }
+  howWeWork {
+    __typename
+    eyebrow
+    title
+    subtitle
+  }
+  footer {
+    __typename
+    tagline
+    phone
+    email
+    address
+    copyright
+  }
+}
+
+fragment AboutPageParts on AboutPage {
+  __typename
+  eyebrow
+  title
+  subtitle
+  heroImage
+  description
 }
 
 fragment PageParts on Page {
@@ -34,4 +77,45 @@ fragment PageParts on Page {
   subtitle
   heroImage
   description
+}
+
+fragment ServicesPageParts on ServicesPage {
+  __typename
+  eyebrow
+  titlePrefix
+  titleHighlight
+  subtitle
+}
+
+fragment BlogPageParts on BlogPage {
+  __typename
+  eyebrow
+  title
+  subtitle
+}
+
+fragment GalleryPageParts on GalleryPage {
+  __typename
+  eyebrow
+  title
+  subtitle
+}
+
+fragment VideosPageParts on VideosPage {
+  __typename
+  eyebrow
+  title
+  subtitle
+  videos {
+    __typename
+    title
+    youtubeUrl
+  }
+}
+
+fragment ContactPageParts on ContactPage {
+  __typename
+  eyebrow
+  title
+  subtitle
 }
