@@ -1,5 +1,11 @@
 {
   "eyebrow": "EVENT HIGHLIGHTS",
   "title": "Videos",
-  "subtitle": "Watch our recent birthday, wedding, and corporate event setups."
+  "subtitle": "Watch our recent birthday, wedding, and corporate event setups.",
+  "videos": [
+    {
+      "title": "7Delights Event Highlight",
+      "youtubeUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
+    }
+  ]
 }

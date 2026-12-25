@@ -1,4 +1,20 @@
 import React, { useState } from 'react';
+import { useTina } from 'tinacms/dist/react';
+import videosContent from '../../content/videos/index.json';
+
+const VIDEOS_PAGE_QUERY = `
+  query videosPage($relativePath: String!) {
+    videosPage(relativePath: $relativePath) {
+      eyebrow
+      title
+      subtitle
+      videos {
+        title
+        youtubeUrl
+      }
+    }
+  }
+`;
 import {
   Play,
   Phone,
@@ -20,6 +36,12 @@ export default function VideosPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
+  const { data } = useTina({
+    query: VIDEOS_PAGE_QUERY,
+    variables: { relativePath: 'index.json' },
+    data: { videosPage: videosContent },
+  });
+  const page = data?.videosPage || videosContent;
 
   const videoFaqs = [
     {
@@ -623,7 +645,7 @@ export default function VideosPage() {
             <div className="relative w-full aspect-video bg-black">
               <iframe
                 title={selectedVideo.title}
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
+                src={selectedVideo?.youtubeUrl || page?.videos?.[0]?.youtubeUrl || 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1'}
                 className="w-full h-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

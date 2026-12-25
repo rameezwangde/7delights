@@ -245,6 +245,19 @@ export default defineConfig({
           { type: "string", name: "eyebrow", label: "Eyebrow Text" },
           { type: "string", name: "title", label: "Page Title" },
           { type: "string", name: "subtitle", label: "Subtitle", ui: { component: "textarea" } },
+          {
+            type: "object",
+            name: "videos",
+            label: "Video Links",
+            list: true,
+            ui: {
+              itemProps: (item) => ({ label: item?.title || "New Video" }),
+            },
+            fields: [
+              { type: "string", name: "title", label: "Video Title", required: true },
+              { type: "string", name: "youtubeUrl", label: "YouTube Embed / Link URL", required: true },
+            ],
+          },
         ],
       },
       {
