@@ -1,5 +1,5 @@
 import { createClient } from "tinacms/dist/client";
 import { queries } from "./types.js";
-export const client = createClient({ cacheDir: "C:/Users/RAMEEZ/OneDrive/Desktop/7delights/tina/__generated__/.cache/1798182720702", url: "http://localhost:4001/graphql", token: "null", queries,  });
+export const client = createClient({ cacheDir: "C:/Users/RAMEEZ/OneDrive/Desktop/7delights/tina/__generated__/.cache/1798183479856", url: "http://localhost:4001/graphql", token: "null", queries,  });
 export default client;
   

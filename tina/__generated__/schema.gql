@@ -73,6 +73,8 @@ type Query {
   videosPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: VideosPageFilter): VideosPageConnection!
   contactPage(relativePath: String): ContactPage!
   contactPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: ContactPageFilter): ContactPageConnection!
+  servicePages(relativePath: String): ServicePages!
+  servicePagesConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: ServicePagesFilter): ServicePagesConnection!
 }
 
 input DocumentFilter {
@@ -84,6 +86,7 @@ input DocumentFilter {
   galleryPage: GalleryPageFilter
   videosPage: VideosPageFilter
   contactPage: ContactPageFilter
+  servicePages: ServicePagesFilter
 }
 
 type DocumentConnectionEdges {
@@ -109,7 +112,7 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Home | AboutPage | Page | ServicesPage | BlogPage | GalleryPage | VideosPage | ContactPage | Folder
+union DocumentNode = Home | AboutPage | Page | ServicesPage | BlogPage | GalleryPage | VideosPage | ContactPage | ServicePages | Folder
 
 type HomeHero {
   eyebrow: String
@@ -483,6 +486,36 @@ type ContactPageConnection implements Connection {
   edges: [ContactPageConnectionEdges]
 }
 
+type ServicePages implements Node & Document {
+  title: String!
+  eyebrow: String
+  subtitle: String
+  bannerImage: String
+  description: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input ServicePagesFilter {
+  title: StringFilter
+  eyebrow: StringFilter
+  subtitle: StringFilter
+  bannerImage: ImageFilter
+  description: StringFilter
+}
+
+type ServicePagesConnectionEdges {
+  cursor: String!
+  node: ServicePages
+}
+
+type ServicePagesConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [ServicePagesConnectionEdges]
+}
+
 type Mutation {
   addPendingDocument(collection: String!, relativePath: String!, template: String): DocumentNode!
   updateDocument(collection: String, relativePath: String!, params: DocumentUpdateMutation!): DocumentNode!
@@ -505,6 +538,8 @@ type Mutation {
   createVideosPage(relativePath: String!, params: VideosPageMutation!): VideosPage!
   updateContactPage(relativePath: String!, params: ContactPageMutation!): ContactPage!
   createContactPage(relativePath: String!, params: ContactPageMutation!): ContactPage!
+  updateServicePages(relativePath: String!, params: ServicePagesMutation!): ServicePages!
+  createServicePages(relativePath: String!, params: ServicePagesMutation!): ServicePages!
 }
 
 input DocumentUpdateMutation {
@@ -516,6 +551,7 @@ input DocumentUpdateMutation {
   galleryPage: GalleryPageMutation
   videosPage: VideosPageMutation
   contactPage: ContactPageMutation
+  servicePages: ServicePagesMutation
   relativePath: String
 }
 
@@ -528,6 +564,7 @@ input DocumentMutation {
   galleryPage: GalleryPageMutation
   videosPage: VideosPageMutation
   contactPage: ContactPageMutation
+  servicePages: ServicePagesMutation
 }
 
 input HomeHeroMutation {
@@ -651,6 +688,14 @@ input ContactPageMutation {
   eyebrow: String
   title: String
   subtitle: String
+}
+
+input ServicePagesMutation {
+  title: String
+  eyebrow: String
+  subtitle: String
+  bannerImage: String
+  description: String
 }
 
 schema {

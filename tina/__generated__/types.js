@@ -135,6 +135,16 @@ export const ContactPagePartsFragmentDoc = gql`
   subtitle
 }
     `;
+export const ServicePagesPartsFragmentDoc = gql`
+    fragment ServicePagesParts on ServicePages {
+  __typename
+  title
+  eyebrow
+  subtitle
+  bannerImage
+  description
+}
+    `;
 export const HomeDocument = gql`
     query home($relativePath: String!) {
   home(relativePath: $relativePath) {
@@ -591,6 +601,63 @@ export const ContactPageConnectionDocument = gql`
   }
 }
     ${ContactPagePartsFragmentDoc}`;
+export const ServicePagesDocument = gql`
+    query servicePages($relativePath: String!) {
+  servicePages(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...ServicePagesParts
+  }
+}
+    ${ServicePagesPartsFragmentDoc}`;
+export const ServicePagesConnectionDocument = gql`
+    query servicePagesConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: ServicePagesFilter) {
+  servicePagesConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...ServicePagesParts
+      }
+    }
+  }
+}
+    ${ServicePagesPartsFragmentDoc}`;
 export function getSdk(requester) {
   return {
     home(variables, options) {
@@ -640,6 +707,12 @@ export function getSdk(requester) {
     },
     contactPageConnection(variables, options) {
       return requester(ContactPageConnectionDocument, variables, options);
+    },
+    servicePages(variables, options) {
+      return requester(ServicePagesDocument, variables, options);
+    },
+    servicePagesConnection(variables, options) {
+      return requester(ServicePagesConnectionDocument, variables, options);
     }
   };
 }

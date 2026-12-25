@@ -119,3 +119,12 @@ fragment ContactPageParts on ContactPage {
   title
   subtitle
 }
+
+fragment ServicePagesParts on ServicePages {
+  __typename
+  title
+  eyebrow
+  subtitle
+  bannerImage
+  description
+}

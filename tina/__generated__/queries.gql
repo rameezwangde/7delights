@@ -437,3 +437,58 @@ query contactPageConnection($before: String, $after: String, $first: Float, $las
     }
   }
 }
+
+query servicePages($relativePath: String!) {
+  servicePages(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...ServicePagesParts
+  }
+}
+
+query servicePagesConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: ServicePagesFilter) {
+  servicePagesConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...ServicePagesParts
+      }
+    }
+  }
+}

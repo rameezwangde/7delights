@@ -100,6 +100,8 @@ export type Query = {
   videosPageConnection: VideosPageConnection;
   contactPage: ContactPage;
   contactPageConnection: ContactPageConnection;
+  servicePages: ServicePages;
+  servicePagesConnection: ServicePagesConnection;
 };
 
 
@@ -243,6 +245,21 @@ export type QueryContactPageConnectionArgs = {
   filter?: InputMaybe<ContactPageFilter>;
 };
 
+
+export type QueryServicePagesArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryServicePagesConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<ServicePagesFilter>;
+};
+
 export type DocumentFilter = {
   home?: InputMaybe<HomeFilter>;
   aboutPage?: InputMaybe<AboutPageFilter>;
@@ -252,6 +269,7 @@ export type DocumentFilter = {
   galleryPage?: InputMaybe<GalleryPageFilter>;
   videosPage?: InputMaybe<VideosPageFilter>;
   contactPage?: InputMaybe<ContactPageFilter>;
+  servicePages?: InputMaybe<ServicePagesFilter>;
 };
 
 export type DocumentConnectionEdges = {
@@ -291,7 +309,7 @@ export type CollectionDocumentsArgs = {
   folder?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type DocumentNode = Home | AboutPage | Page | ServicesPage | BlogPage | GalleryPage | VideosPage | ContactPage | Folder;
+export type DocumentNode = Home | AboutPage | Page | ServicesPage | BlogPage | GalleryPage | VideosPage | ContactPage | ServicePages | Folder;
 
 export type HomeHero = {
   __typename?: 'HomeHero';
@@ -698,6 +716,39 @@ export type ContactPageConnection = Connection & {
   edges?: Maybe<Array<Maybe<ContactPageConnectionEdges>>>;
 };
 
+export type ServicePages = Node & Document & {
+  __typename?: 'ServicePages';
+  title: Scalars['String']['output'];
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  subtitle?: Maybe<Scalars['String']['output']>;
+  bannerImage?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type ServicePagesFilter = {
+  title?: InputMaybe<StringFilter>;
+  eyebrow?: InputMaybe<StringFilter>;
+  subtitle?: InputMaybe<StringFilter>;
+  bannerImage?: InputMaybe<ImageFilter>;
+  description?: InputMaybe<StringFilter>;
+};
+
+export type ServicePagesConnectionEdges = {
+  __typename?: 'ServicePagesConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<ServicePages>;
+};
+
+export type ServicePagesConnection = Connection & {
+  __typename?: 'ServicePagesConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<ServicePagesConnectionEdges>>>;
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   addPendingDocument: DocumentNode;
@@ -721,6 +772,8 @@ export type Mutation = {
   createVideosPage: VideosPage;
   updateContactPage: ContactPage;
   createContactPage: ContactPage;
+  updateServicePages: ServicePages;
+  createServicePages: ServicePages;
 };
 
 
@@ -852,6 +905,18 @@ export type MutationCreateContactPageArgs = {
   params: ContactPageMutation;
 };
 
+
+export type MutationUpdateServicePagesArgs = {
+  relativePath: Scalars['String']['input'];
+  params: ServicePagesMutation;
+};
+
+
+export type MutationCreateServicePagesArgs = {
+  relativePath: Scalars['String']['input'];
+  params: ServicePagesMutation;
+};
+
 export type DocumentUpdateMutation = {
   home?: InputMaybe<HomeMutation>;
   aboutPage?: InputMaybe<AboutPageMutation>;
@@ -861,6 +926,7 @@ export type DocumentUpdateMutation = {
   galleryPage?: InputMaybe<GalleryPageMutation>;
   videosPage?: InputMaybe<VideosPageMutation>;
   contactPage?: InputMaybe<ContactPageMutation>;
+  servicePages?: InputMaybe<ServicePagesMutation>;
   relativePath?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -873,6 +939,7 @@ export type DocumentMutation = {
   galleryPage?: InputMaybe<GalleryPageMutation>;
   videosPage?: InputMaybe<VideosPageMutation>;
   contactPage?: InputMaybe<ContactPageMutation>;
+  servicePages?: InputMaybe<ServicePagesMutation>;
 };
 
 export type HomeHeroMutation = {
@@ -996,6 +1063,14 @@ export type ContactPageMutation = {
   eyebrow?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   subtitle?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ServicePagesMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  bannerImage?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type StringFilter = {
@@ -1135,6 +1210,14 @@ export type ContactPageFilter = {
   subtitle?: StringFilter | null | undefined;
 };
 
+export type ServicePagesFilter = {
+  title?: StringFilter | null | undefined;
+  eyebrow?: StringFilter | null | undefined;
+  subtitle?: StringFilter | null | undefined;
+  bannerImage?: ImageFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+};
+
 export type HomePartsFragment = { __typename: 'Home', hero: { __typename: 'HomeHero', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null, titleLine3: string | null, subtitle: string | null, primaryButtonText: string | null, secondaryButtonText: string | null, phoneNumber: string | null, heroImage: string | null } | null, about: { __typename: 'HomeAbout', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null, description: string | null, image: string | null } | null, cta: { __typename: 'HomeCta', eyebrow: string | null, titleLine1: string | null, titleLine2: string | null } | null, services: { __typename: 'HomeServices', eyebrow: string | null, titlePrefix: string | null, titleHighlight: string | null, titleSuffix: string | null } | null, whyChooseUs: { __typename: 'HomeWhyChooseUs', eyebrow: string | null, title: string | null, subtitle: string | null } | null, activities: { __typename: 'HomeActivities', eyebrow: string | null, title: string | null, subtitle: string | null } | null, howWeWork: { __typename: 'HomeHowWeWork', eyebrow: string | null, title: string | null, subtitle: string | null } | null, footer: { __typename: 'HomeFooter', tagline: string | null, phone: string | null, email: string | null, address: string | null, copyright: string | null } | null };
 
 export type AboutPagePartsFragment = { __typename: 'AboutPage', eyebrow: string | null, title: string | null, subtitle: string | null, heroImage: string | null, description: string | null };
@@ -1150,6 +1233,8 @@ export type GalleryPagePartsFragment = { __typename: 'GalleryPage', eyebrow: str
 export type VideosPagePartsFragment = { __typename: 'VideosPage', eyebrow: string | null, title: string | null, subtitle: string | null, videos: Array<{ __typename: 'VideosPageVideos', title: string, youtubeUrl: string } | null> | null };
 
 export type ContactPagePartsFragment = { __typename: 'ContactPage', eyebrow: string | null, title: string | null, subtitle: string | null };
+
+export type ServicePagesPartsFragment = { __typename: 'ServicePages', title: string, eyebrow: string | null, subtitle: string | null, bannerImage: string | null, description: string | null };
 
 export type HomeQueryVariables = Exact<{
   relativePath: string;
@@ -1303,6 +1388,25 @@ export type ContactPageConnectionQueryVariables = Exact<{
 
 export type ContactPageConnectionQuery = { contactPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'ContactPage', id: string, eyebrow: string | null, title: string | null, subtitle: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
+export type ServicePagesQueryVariables = Exact<{
+  relativePath: string;
+}>;
+
+
+export type ServicePagesQuery = { servicePages: { __typename: 'ServicePages', id: string, title: string, eyebrow: string | null, subtitle: string | null, bannerImage: string | null, description: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+
+export type ServicePagesConnectionQueryVariables = Exact<{
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: ServicePagesFilter | null | undefined;
+}>;
+
+
+export type ServicePagesConnectionQuery = { servicePagesConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'ServicePages', id: string, title: string, eyebrow: string | null, subtitle: string | null, bannerImage: string | null, description: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+
 export const HomePartsFragmentDoc = gql`
     fragment HomeParts on Home {
   __typename
@@ -1431,6 +1535,16 @@ export const ContactPagePartsFragmentDoc = gql`
   eyebrow
   title
   subtitle
+}
+    `;
+export const ServicePagesPartsFragmentDoc = gql`
+    fragment ServicePagesParts on ServicePages {
+  __typename
+  title
+  eyebrow
+  subtitle
+  bannerImage
+  description
 }
     `;
 export const HomeDocument = gql`
@@ -1889,6 +2003,63 @@ export const ContactPageConnectionDocument = gql`
   }
 }
     ${ContactPagePartsFragmentDoc}`;
+export const ServicePagesDocument = gql`
+    query servicePages($relativePath: String!) {
+  servicePages(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...ServicePagesParts
+  }
+}
+    ${ServicePagesPartsFragmentDoc}`;
+export const ServicePagesConnectionDocument = gql`
+    query servicePagesConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: ServicePagesFilter) {
+  servicePagesConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...ServicePagesParts
+      }
+    }
+  }
+}
+    ${ServicePagesPartsFragmentDoc}`;
 export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R>
   export function getSdk<C>(requester: Requester<C>) {
     return {
@@ -1939,6 +2110,12 @@ export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) 
       },
     contactPageConnection(variables?: ContactPageConnectionQueryVariables, options?: C): Promise<{data: ContactPageConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ContactPageConnectionQueryVariables, query: string}> {
         return requester<{data: ContactPageConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ContactPageConnectionQueryVariables, query: string}, ContactPageConnectionQueryVariables>(ContactPageConnectionDocument, variables, options);
+      },
+    servicePages(variables: ServicePagesQueryVariables, options?: C): Promise<{data: ServicePagesQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ServicePagesQueryVariables, query: string}> {
+        return requester<{data: ServicePagesQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ServicePagesQueryVariables, query: string}, ServicePagesQueryVariables>(ServicePagesDocument, variables, options);
+      },
+    servicePagesConnection(variables?: ServicePagesConnectionQueryVariables, options?: C): Promise<{data: ServicePagesConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ServicePagesConnectionQueryVariables, query: string}> {
+        return requester<{data: ServicePagesConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ServicePagesConnectionQueryVariables, query: string}, ServicePagesConnectionQueryVariables>(ServicePagesConnectionDocument, variables, options);
       }
     };
   }
