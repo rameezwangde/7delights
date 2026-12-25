@@ -274,7 +274,7 @@ export default defineConfig({
       },
       {
         name: "servicePages",
-        label: "Service Pages",
+        label: "All Service & Activity Pages (85)",
         path: "content/service-pages",
         format: "json",
         fields: [
