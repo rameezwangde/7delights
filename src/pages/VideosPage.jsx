@@ -645,7 +645,7 @@ export default function VideosPage() {
             <div className="relative w-full aspect-video bg-black">
               <iframe
                 title={selectedVideo.title}
-                src={selectedVideo?.youtubeUrl || page?.videos?.[0]?.youtubeUrl || 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1'}
+                src={selectedVideo?.youtubeUrl || page?.videos?.[0]?.youtubeUrl || 'https://www.youtube.com/embed/57hNv3Klz9A?autoplay=1'}
                 className="w-full h-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
