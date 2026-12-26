@@ -400,7 +400,7 @@ export default function VideosPage() {
                 
                 {/* Real Scraped Photo Thumbnail Container with Play Trigger */}
                 <div
-                  onClick={() => setSelectedVideo(video)}
+                  onClick={() => setSelectedVideo({ ...video, youtubeUrl: video.youtubeUrl || page?.videos?.[idx % (page?.videos?.length || 1)]?.youtubeUrl })}
                   className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#162137] cursor-pointer"
                 >
                   <img
@@ -448,7 +448,7 @@ export default function VideosPage() {
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <p
-                      onClick={() => setSelectedVideo(video)}
+                      onClick={() => setSelectedVideo({ ...video, youtubeUrl: video.youtubeUrl || page?.videos?.[idx % (page?.videos?.length || 1)]?.youtubeUrl })}
                       className="text-[17px] font-bold text-[#111A2E] font-serif mb-2 group-hover:text-[#EE3775] transition-colors cursor-pointer leading-snug"
                     >
                       {video.title}
@@ -463,7 +463,7 @@ export default function VideosPage() {
                   <div className="pt-3 border-t border-[#F8ECE8] space-y-2">
                     {/* View Video Button */}
                     <button
-                      onClick={() => setSelectedVideo(video)}
+                      onClick={() => setSelectedVideo({ ...video, youtubeUrl: video.youtubeUrl || page?.videos?.[idx % (page?.videos?.length || 1)]?.youtubeUrl })}
                       className="w-full py-2.5 px-3 rounded-full bg-[#20428B] hover:bg-[#EE3775] text-white text-[11.5px] font-bold tracking-wider uppercase transition-colors duration-200 shadow-2xs cursor-pointer truncate"
                     >
                       {video.videoBtn}
