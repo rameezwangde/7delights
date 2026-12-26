@@ -392,7 +392,7 @@ export default function VideosPage() {
 
           {/* All 20 Extracted Video Cards (4 columns on xl, 3 on lg, 2 on sm, 1 on mobile) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
-            {filtered.map((video) => (
+            {filtered.map((video, idx) => (
               <div
                 key={video.id}
                 className="group relative bg-white rounded-2xl overflow-hidden border border-[#F3E8E2] hover:border-[#FCD5DE] transition-all duration-300 shadow-2xs hover:shadow-lg hover:-translate-y-1.5 flex flex-col text-left"
