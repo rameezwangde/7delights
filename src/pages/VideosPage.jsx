@@ -483,6 +483,52 @@ export default function VideosPage() {
 
               </div>
             ))}
+            {activeCategory === 'all' && !searchQuery && (page?.videos || []).slice(20).map((extra, extraIdx) => {
+              const ytId = extra.youtubeUrl?.split('/embed/')?.[1]?.split('?')?.[0] || '';
+              const thumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '/assets/event-55pct.png';
+              return (
+                <div
+                  key={`extra-${extraIdx}`}
+                  className="group relative bg-white rounded-2xl overflow-hidden border border-[#F3E8E2] hover:border-[#FCD5DE] transition-all duration-300 shadow-2xs hover:shadow-lg hover:-translate-y-1.5 flex flex-col text-left"
+                >
+                  <div
+                    onClick={() => setSelectedVideo({ title: extra.title, youtubeUrl: extra.youtubeUrl, category: '7Delights Events' })}
+                    className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#162137] cursor-pointer"
+                  >
+                    <img
+                      src={thumb}
+                      alt={extra.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full bg-white/95 text-[#EE3775] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <Play className="w-5 h-5 fill-[#EE3775] ml-0.5" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-[17px] font-bold text-[#111A2E] font-serif mb-2">{extra.title}</h3>
+                    </div>
+                    <div className="mt-4 space-y-2">
+                      <button
+                        onClick={() => setSelectedVideo({ title: extra.title, youtubeUrl: extra.youtubeUrl, category: '7Delights Events' })}
+                        className="w-full py-2.5 px-4 rounded-full bg-[#1C4587] hover:bg-[#15356B] text-white text-[12px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                      >
+                        VIEW {extra.title.toUpperCase()}
+                      </button>
+                      <a
+                        href="tel:+919980029977"
+                        className="w-full py-2.5 px-4 rounded-full border border-[#D4DCE6] hover:border-[#EE3775] text-[#111A2E] text-[12px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#EE3775]" />
+                        <span>MAKE A CALL</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {filtered.length === 0 && (
